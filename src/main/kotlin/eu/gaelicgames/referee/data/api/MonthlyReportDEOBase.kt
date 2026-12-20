@@ -34,13 +34,16 @@ data class MonthlyReportRefereeSummaryDEO(
 )
 
 /**
- * Complete monthly report for one region.
+ * Complete monthly report for one region over a date range.
  */
 @Serializable
 data class MonthlyReportRegionDEO(
     val regionId: Long,
     val regionName: String,
-    val reportMonth: String, // e.g. "2026-12"
+    @Serializable(with = LocalDateSerializer::class)
+    val fromDate: LocalDate,
+    @Serializable(with = LocalDateSerializer::class)
+    val toDate: LocalDate,
     val refereeTournamentRows: List<MonthlyReportRefereeTournamentDEO>,
     val refereeSummaryRows: List<MonthlyReportRefereeSummaryDEO>,
 )
@@ -71,5 +74,6 @@ data class DeleteMonthlyReportRecipientDEO(
 @Serializable
 data class SendMonthlyReportDEO(
     val regionId: Long,
-    val yearMonth: String, // e.g. "2026-12"
+    val fromDate: String, // ISO date, e.g. "2026-01-01"
+    val toDate: String,   // ISO date, e.g. "2026-12-31"
 )
