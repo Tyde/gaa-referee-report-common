@@ -18,6 +18,7 @@ data class NewRefereeDEO(
     val mail: String,
     val isReferee: Boolean, //Otherwise its a CCC member
     val club: String = "",
+    val cccRegionId: Long? = null,
 )
 @Serializable
 data class TokenDEO(
@@ -41,6 +42,7 @@ data class RefereeWithRoleDEO(
     val mail: String,
     val role: UserRole,
     val club: String = "",
+    val cccRegionId: Long? = null,
 )
 @Serializable
 data class UpdateRefereeDAO(
@@ -67,7 +69,8 @@ data class UpdateRefereePasswordDAO(
 @Serializable
 data class SetRefereeRole(
     val id: Long,
-    val role: UserRole
+    val role: UserRole,
+    val cccRegionId: Long? = null,
 )
 
 @Serializable
